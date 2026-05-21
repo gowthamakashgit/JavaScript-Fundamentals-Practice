@@ -16,10 +16,10 @@
 
 // 2) Result Evaluator — Pass or Fail
 
-// function evaluateresult(marks){
+// function evaluateResult(marks){
 // if (marks < 0 || marks > 100) {
-//         console.log("Invalid marks") ; 
-//         return null;
+//         console.log("Invalid marks");  
+//         return null ;   
 // }
 // else if(marks >= 50){
 //     return "Pass";
@@ -28,9 +28,9 @@
 //     return "Fail";
 // }
 // }
-// console.log(evaluateresult(75));
-// console.log(evaluateresult(40));
-// console.log(evaluateresult(120));
+// console.log(evaluateResult(75));
+// console.log(evaluateResult(40));
+// console.log(evaluateResult(120));
 
 
 
@@ -58,7 +58,7 @@
 //     let sum = 0;
 //     if (n < 1) {
 //         console.log("Invalid input. Please enter a positive integer.");
-//         return 0;
+//         return null;
 //     }
 //     for (let i = 1;i <= n;i++) {
 //             sum =sum + i;
@@ -91,10 +91,15 @@
 
 
 // 6) Digit Counter — Number Length Finder
+
 // function countDigits(num) {
+// if(num === 0) {
+//     return 1;
+// }   
+//      num = Math.abs(num);
 //     let count = 0;
-//     while (num >0) {
-//         num =Math.floor(num / 10);
+//     while (num > 0) {
+//          num = Math.floor(num / 10);
 //         count++;
 //     }
 //     return count;
@@ -105,14 +110,22 @@
 
 
 // 7) Number Reverser
+
 // function reverseNumber(n) {
+//   let sign = 1;
+//   if (n < 0) {
+//     sign = -1;
+//     n = Math.abs(n);
+//   }
+
 //   let reverse = 0;
 //   while (n > 0) {
 //     let remainder = n % 10;
 //     reverse = reverse * 10 + remainder;
 //     n = Math.floor(n / 10);
 //   }
-//   return reverse;
+
+//   return sign * reverse;
 // }
 // console.log(reverseNumber(1234));
 // console.log(reverseNumber(500));
@@ -120,7 +133,11 @@
 
 
 // 8) Factorial Engine
+
 // function factorial(n) {
+//  if (n < 0) {
+// return "Invalid"; 
+// }
 //   let result = 1;
 //   for (let i = 1; i <= n; i++) {
 //     result *= i;
@@ -129,15 +146,21 @@
 // }
 // console.log(factorial(5));
 // console.log(factorial(3));
-// console.log(factorial(01));
+// console.log(factorial(1));
 
 // 9) Prime Validator
-// function isPrime(n) {
+
+// function isPrime(n) { 
+//   if (n < 2) {
+//     return false;
+//   }
+
 //   for (let i = 2; i < n; i++) {
 //     if (n % i === 0) {
-//               return false;
-//  }
+//       return false;
+//     }
 //   }
+
 //   return true;
 // }
 
@@ -148,6 +171,7 @@
 
 
 // 10) Pattern Builder — Star Triangle
+
 function printPattern(n) {
   for (let i = 1; i <= n; i++) {
     let row = "";
